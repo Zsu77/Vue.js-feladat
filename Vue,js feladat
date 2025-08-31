@@ -1,0 +1,74 @@
+<!doctype html>
+</svg>
+</div>
+</section>
+
+
+<section id="localhost" class="card">
+<h2>localhost & port megadása</h2>
+<p>Fejlesztés közben a projektet a saját gépeden futtatod. A böngésző címsorában általában így néz ki:</p>
+<ul>
+<li>Vite: <span class="kbd">http://localhost:5173</span> (alapértelmezett)</li>
+<li>Vue CLI: <span class="kbd">http://localhost:8080</span> (gyakori)</li>
+</ul>
+<h3>Port testreszabása</h3>
+<pre><code># Vite – ideiglenesen
+npm run dev -- --port 3000
+
+
+# Vite – tartós beállítás (vite.config.js)
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+export default defineConfig({
+plugins: [vue()],
+server: { port: 3000, host: true }
+})
+
+
+# Vue CLI (vue.config.js)
+module.exports = {
+devServer: { port: 3000, host: '0.0.0.0' }
+}
+</code></pre>
+</section>
+
+
+<section class="card">
+<h2>Gyakori hibák & tippek</h2>
+<ul>
+<li><span class="warn">Port foglalt:</span> próbáld másik porttal (pl. <code>--port 5174</code>).</li>
+<li><span class="err">"Failed to resolve import"</span>: futtasd <code>npm install</code>, majd indítsd újra.</li>
+<li><span class="ok">Hot Module Replacement</span> (HMR) Vite alatt automatikus – mentéskor azonnal frissül az oldal.</li>
+</ul>
+</section>
+
+
+<section class="footer">
+Készült tananyaghoz/gyors emlékeztetőnek. Nyugodtan mentsd le ezt az oldalt egyetlen <code>.html</code> fájlként, és nyisd meg böngészőben.
+</section>
+</main>
+
+
+<script>
+const { createApp, computed } = Vue
+createApp({
+data(){
+return {
+msg: 'Szia Vue',
+visible: true,
+todos: ['Első teendő', 'Második teendő'],
+tooltip: 'Dinamikus title attribútum (v-bind)'
+}
+},
+computed:{
+reversed(){ return this.msg.split('').reverse().join('') }
+},
+methods:{
+toggle(){ this.visible = !this.visible },
+addItem(){ this.todos.push('Új elem ' + (this.todos.length+1)) }
+}
+}).mount('#app')
+</script>
+</body>
+</html>
+  
